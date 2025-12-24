@@ -1,0 +1,11 @@
+@model DeckMaster.ViewModels.TransactionVM
+@{
+    ViewData["Title"] = "Payment Confirmation";
+}
+
+<h2>Conguratulations @Model.PayerName</h2>
+
+<div>
+<p>Your @Model.Amount PayPal transaction was successful.</p>
+    <p>Keep this transaction Id for future reference: <span>@Model.TransactionId</span></p>
+</div>

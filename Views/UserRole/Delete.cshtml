@@ -1,0 +1,15 @@
+@model DeckMaster.ViewModels.UserRoleVM
+
+@{
+    ViewData["Title"] = "Delete Role";
+}
+<h2>Delete Role</h2>
+
+<p>Are you sure you want to delete the role: <strong>@Model.Role</strong>?</p>
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="Email" value="@Model.Email"/>
+    <input type="hidden" name="Role" value="@Model.Role"/>
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

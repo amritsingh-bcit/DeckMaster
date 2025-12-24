@@ -1,0 +1,115 @@
+@model DeckMaster.Models.PaginatedList<Transaction>
+@{
+    ViewData["Title"] = "Transactions";
+}
+
+<h1>Transactions</h1>
+<form asp-action="Index" method="get"
+      style="display:inline-block;">
+            
+    <div class="form-actions no-color">
+        <div class="form-group" style="display:inline-block;">
+            <span>Search by Description:</span>
+                    
+            <input type="text" name="searchString"
+                   value="@ViewBag.CurrentFilter" required/>
+        </div>
+        <div class="form-group" style="display:inline-block;">
+            <input type="submit" value="Search"
+                   class="btn btn-primary"/>
+        </div>
+        <a asp-action="Index">Back to Full List</a>
+    </div>
+</form>
+<table class="table table-bordered table-striped">
+    <thead class="thead-dark">
+    <tr>
+        <th>
+            @Html.DisplayName("Purchase ID" )
+        </th>
+        <th scope="col">
+            @Html.ActionLink("Created At","Index" ,new {sortOrder=ViewBag.DateSortParm})
+                    
+            @(ViewBag.DateSortParm=="date_asc" ? "▼" :
+            ViewBag.DateSortParm=="date_desc"?"▲" : ""
+            )
+        </th>
+        <th>
+            @Html.DisplayName("Payer Name" )
+        </th>
+        <th>
+            @Html.DisplayName("Email" )
+        </th>
+        <th>
+            @Html.ActionLink("Amount","Index" ,new {sortOrder=ViewBag.AmountSortParm})
+                    
+            @(ViewBag.AmountSortParm=="amount_asc" ? "▼" :
+            ViewBag.AmountSortParm=="amount_desc"?"▲" : ""
+            )
+        </th>
+        <th>
+            @Html.DisplayName("MOP" )
+                
+        </th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var transaction in Model)
+        {
+            <tr>
+                <td>@transaction.TransactionId</td>
+                <td>@transaction.CreatedAt</td>
+                <td>@transaction.PayerName</td>
+                <td>@transaction.Email</td>
+                <td>@transaction.Amount</td>
+                <td>@transaction.MOP</td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr>
+            <td colspan="4" class="text-center">No customers available.</td>
+        </tr>
+    }
+    
+    </tbody>
+</table>
+
+
+<div class="pagination-container">
+    <ul class="pagination justify-content-center">
+        <li class="page-item @(Model.HasPreviousPage() ? "" : "disabled")">
+            <a class="page-link" href="@Url.Action("Index",
+                                           new {
+                                               sortOrder   = ViewBag.CurrentSort,
+                                               searchString = ViewBag.CurrentFilter,
+                                               pageNumber  = Model.PageIndex - 1
+                                           })">
+                Previous
+            </a>
+        </li>
+
+        <li class="page-item @(Model.HasNextPage() ? "" : "disabled")">
+            <a class="page-link" href="@Url.Action("Index",
+                                           new {
+                                               sortOrder   = ViewBag.CurrentSort,
+                                               searchString = ViewBag.CurrentFilter,
+                                               pageNumber  = Model.PageIndex + 1
+                                           })">
+                Next
+            </a>
+        </li>
+    </ul>
+</div>
+
+
+<style>
+    a{
+        text-decoration: none;
+        color: #000000;
+    }
+</style>
